@@ -5,10 +5,10 @@ const appVersion: string = "1.0.0";
 // Task Information
 const taskTitle: string = "Learn TypeScript";
 const taskDescription: string = "Practice TypeScript fundementals";
-const priorityLabel: number = 3;
+const priority: number = 3;
 const estimatedMinutes: number = 60;
 
-let spentMinutes: number = 20;
+let spentMinutes: number = 30;
 let isCompleted: boolean = false;
 
 // console.log(appName);
@@ -20,13 +20,11 @@ let isCompleted: boolean = false;
 const remainingMinutes: number = estimatedMinutes - spentMinutes;
 const timeUsedPercentage: number = (spentMinutes / estimatedMinutes) * 100;
 
-console.log(`Remaining time: ${remainingMinutes} minutes`);
-console.log(`Time used: ${timeUsedPercentage}%`);
 
 //  Determine priority level 
 let priorityLabel: string;
 
-switch (priorityLabel) {
+switch (priority) {
     case 1:
         priorityLabel = "Low";
         break;
@@ -41,4 +39,22 @@ switch (priorityLabel) {
         break;
 }
 
-console.log(`Priority: ${priorityLabel}`);
+
+console.log(`
+
+${appName} - Version ${appVersion}
+_________________________________
+
+Title: ${taskTitle} 
+Description: ${taskDescription}
+    
+Priority: ${priorityLabel}
+
+_________________________________
+
+Time information
+
+Remaining time: ${remainingMinutes} minutes
+Time used: ${timeUsedPercentage}%
+
+`);
