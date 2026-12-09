@@ -24,7 +24,6 @@ const timeUsedPercentage: number = (spentMinutes / estimatedMinutes) * 100;
 if (remainingMinutes < 0) {
     exceededMinutes = -remainingMinutes;
     remainingMinutes = 0;
-    isCompleted = true;
 }
 
 
@@ -70,3 +69,17 @@ Remaining time: ${remainingMinutes} minutes
 Time used: ${timeUsedPercentage}%
 Exceeded time: ${exceededMinutes} minutes
 `);
+
+//  Warning messages
+
+if (priority == 3 && !isCompleted) {
+    console.log("Warning: This task has a high priority")
+}
+
+if (remainingMinutes < 1 && !isCompleted) {
+    console.log("Warning: No estimated time remaining")
+}
+
+if (isCompleted) {
+    console.log("Great job! Task completed")
+}
