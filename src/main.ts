@@ -8,8 +8,9 @@ const taskDescription: string = "Practice TypeScript fundementals";
 const priority: number = 3;
 const estimatedMinutes: number = 60;
 
-let spentMinutes: number = 30;
+let spentMinutes: number = 70;
 let isCompleted: boolean = false;
+let exceededMinutes: number = 0;
 
 // console.log(appName);
 // console.log("Remaining time: " + (estimatedMinutes - spentMinutes) + " minutes");
@@ -17,9 +18,18 @@ let isCompleted: boolean = false;
 
 // Time information calculations
 
-const remainingMinutes: number = estimatedMinutes - spentMinutes;
+let remainingMinutes: number = estimatedMinutes - spentMinutes;
 const timeUsedPercentage: number = (spentMinutes / estimatedMinutes) * 100;
 
+if (remainingMinutes < 0) {
+    exceededMinutes = -remainingMinutes;
+    remainingMinutes = 0;
+    isCompleted = true;
+}
+
+
+//  Determine task status
+const status = isCompleted ? "Completed" : "Not completed"; 
 
 //  Determine priority level 
 let priorityLabel: string;
@@ -41,7 +51,6 @@ switch (priority) {
 
 
 console.log(`
-
 ${appName} - Version ${appVersion}
 _________________________________
 
@@ -49,12 +58,15 @@ Title: ${taskTitle}
 Description: ${taskDescription}
     
 Priority: ${priorityLabel}
+Status: ${status}
 
 _________________________________
 
 Time information
 
+Estimated time: ${estimatedMinutes} minutes
+Spent time: ${spentMinutes} minutes
 Remaining time: ${remainingMinutes} minutes
 Time used: ${timeUsedPercentage}%
-
+Exceeded time: ${exceededMinutes} minutes
 `);
