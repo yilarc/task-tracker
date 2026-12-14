@@ -1,5 +1,7 @@
 const tasks:string[] = [
-  "Learn Typescript"
+  "Learn Typescript",
+  "Practice CSS",
+  "Learn Git",
 ];
 
 // console.log(tasks);
@@ -27,14 +29,44 @@ function addTask(title: string): void {
     else {
         console.log("Task already exists!");
     }
-
-
-
 }
 
-addTask("Learn React");
-addTask("Learn React");
-addTask("");
-addTask("   ");
-addTask("  Learn Python  ");
-console.log(tasks);
+// addTask("Learn React");
+// addTask("Learn React");
+// addTask("");
+// addTask("   ");
+// addTask("  Learn Python  ");
+// console.log(tasks);
+
+
+function getTaskCount(taskList:string []= tasks): number {
+    return taskList.length;
+}
+// const totalTasks = getTaskCount();
+// console.log(`Total tasks: ${totalTasks}`);
+
+// Display a task list
+function displayTasks(taskList: string[] = tasks): void {
+console.log(`
+================================
+          TASK TRACKER
+================================
+    `);
+
+if (taskList.length === 0) {
+    console.log("No tasks available.");
+}
+else {
+    taskList.forEach((task,index) => {
+        console.log(`${index + 1}. ${task}`);
+    });
+}
+console.log(`
+================================
+     Total tasks: ${getTaskCount(taskList)}
+================================
+`);
+}
+
+
+displayTasks();
