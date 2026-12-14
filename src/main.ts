@@ -2,6 +2,8 @@ const tasks:string[] = [
   "Learn Typescript",
   "Practice CSS",
   "Learn Git",
+  "Update portfolio",
+  "Read documentation",
 ];
 
 // console.log(tasks);
@@ -37,12 +39,31 @@ function addTask(title: string): void {
 // addTask("  Learn Python  ");
 // console.log(tasks);
 
+// Remove task
+function removeTask(title:string):void {
+    const index = tasks.indexOf(title);
 
+if (index === -1) {
+    console.log("Task not found!");
+    return;
+}
+
+tasks.splice(index, 1);
+console.log("Task removed: " + title);
+}
+
+// removeTask("Practice CSS");
+// removeTask("Learn Java");
+
+
+
+// get task count
 function getTaskCount(taskList:string []= tasks): number {
     return taskList.length;
 }
 // const totalTasks = getTaskCount();
 // console.log(`Total tasks: ${totalTasks}`);
+
 
 // Display a task list
 function displayTasks(taskList: string[] = tasks): void {
