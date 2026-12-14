@@ -62,7 +62,7 @@ else {
 }
 console.log(`
 ================================
-     Total tasks: ${getTaskCount(taskList)}
+        Total tasks: ${getTaskCount(taskList)}
 ================================
 `);
 }
@@ -87,8 +87,36 @@ function getSortedTasks():string[] {
 
 const sortedTasks = getSortedTasks();
 
-console.log("Original tasks:");
-console.log(tasks);
+// console.log("Original tasks:");
+// console.log(tasks);
 
-console.log("Sorted tasks:");
-console.log(sortedTasks);
+// console.log("Sorted tasks:");
+// console.log(sortedTasks);
+
+// displayTasks();
+// displayTasks(searchTasks("learn"));
+// displayTasks(getSortedTasks());
+
+
+// Backup
+function getBackup():string [] {
+    return [...tasks];
+} 
+
+const backupTasks = getBackup();
+backupTasks.push("Get backup");
+
+// console.log("\nOriginal tasks:");
+// console.log(tasks);
+
+// console.log("\nBackup tasks:");
+// console.log(backupTasks);
+
+// Clear tasks
+function clearTasks(): void {
+    tasks.splice(0, tasks.length);
+    console.log("No tasks available.");
+}
+
+// clearTasks();
+// displayTasks();
