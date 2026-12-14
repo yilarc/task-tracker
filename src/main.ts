@@ -11,9 +11,8 @@ const tasks:string[] = [
 // console.log(tasks[1]);
 // console.log(tasks[4]);
 
-// Lägg till en uppgift + kolla om variabel finns i array
+// Add task + trim
 
-// console.log(tasks.includes("Learn React"));
 function addTask(title: string): void {
     const trimmedTitle = title.trim();
     
@@ -67,6 +66,17 @@ console.log(`
 ================================
 `);
 }
+// displayTasks();
 
+function searchTasks(query: string): string[] {
+    const searchQuery = query.toLowerCase();
 
-displayTasks();
+    return tasks.filter(
+        (task) => task.toLowerCase().includes(searchQuery)
+    );
+}
+
+// console.log(searchTasks("LEARN"));
+// console.log(searchTasks("css"));
+// console.log(searchTasks("portfolio"));
+// console.log(searchTasks("something"));
