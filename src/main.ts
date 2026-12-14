@@ -80,3 +80,15 @@ function searchTasks(query: string): string[] {
 // console.log(searchTasks("css"));
 // console.log(searchTasks("portfolio"));
 // console.log(searchTasks("something"));
+
+function getSortedTasks():string[] {
+    return tasks.toSorted();
+}
+
+const sortedTasks = getSortedTasks();
+
+console.log("Original tasks:");
+console.log(tasks);
+
+console.log("Sorted tasks:");
+console.log(sortedTasks);
